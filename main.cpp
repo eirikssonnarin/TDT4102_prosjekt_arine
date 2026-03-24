@@ -8,7 +8,6 @@
 int main() {
     Skuleprove prove;
     prove.wait_for_close();
-    std::cout << prove.hent_neste_sporsmal().at(0) << std::endl;
     return 0;
 }
 

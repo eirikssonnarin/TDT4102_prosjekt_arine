@@ -14,12 +14,15 @@ private:
     std::filesystem::path spm_sti;
     std::ifstream hent_spm;
     std::array<std::string,5> sporsmal;
-    static constexpr TDT4102::Point spm_tekst_pkt{100,100};
-    TDT4102::Point spm_alt1_pkt;
+    static constexpr TDT4102::Point spm_pkt{100,100}; //punktet tekstboksen med spørsmålet tek utgongspunkt i (same for alle spørsmål)
+    TDT4102::Point svaralt_pkt;
+    static constexpr int separasjon{100};
     static constexpr int boks_breidde{500};
-    static constexpr int boks_høgde{200};
+    static constexpr int boks_høgde{50};
+
+    std::array<TDT4102::TextBox,5> sporsmal_og_svaralt_boksar;
+    std::array<std::string,5> hent_neste_sporsmal();
+    std::array<TDT4102::TextBox,5> lag_tekstboksar();
 public:
     Skuleprove();
-    TDT4102::TextInput sporsmal_tekst;
-    std::array<std::string,5> hent_neste_sporsmal();
 };
