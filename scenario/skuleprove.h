@@ -16,13 +16,17 @@ private:
     std::array<std::string,5> sporsmal;
     static constexpr TDT4102::Point spm_pkt{100,100}; //punktet tekstboksen med spørsmålet tek utgongspunkt i (same for alle spørsmål)
     TDT4102::Point svaralt_pkt;
-    static constexpr int separasjon{100};
+    static constexpr int sep{100}; //separasjon mellom boksanes utgongspunkt i y-retning
     static constexpr int boks_breidde{500};
-    static constexpr int boks_høgde{50};
+    static constexpr int boks_høgde{100};
 
-    std::array<TDT4102::TextBox,5> sporsmal_og_svaralt_boksar;
     std::array<std::string,5> hent_neste_sporsmal();
     std::array<TDT4102::TextBox,5> lag_tekstboksar();
 public:
     Skuleprove();
+    void farg_kant_om_musepeker_på(int i);
+    std::array<TDT4102::TextBox,5> spm_og_svaralt_boksar;
+    TDT4102::Color farge;
 };
+
+void gjer_skuleprove();
