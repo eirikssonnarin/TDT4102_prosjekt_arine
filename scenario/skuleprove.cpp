@@ -12,11 +12,6 @@ Skuleprove::Skuleprove():
     sporsmal{hent_neste_sporsmal()},
     spm_boks{spm_pkt,boks_breidde,boks_høgde, ""},//static_cast<std::string>(sporsmal.at(0))},
     svaralt{lag_svaraltknappar()}
-    
-    //svaralt1_tekst{spm_tekst_pkt,boks_breidde,boks_høgde,sporsmal.at(1)},
-    //svaralt2_tekst{spm_tekst_pkt,boks_breidde,boks_høgde,sporsmal.at(2)},
-    //svaralt3_tekst{spm_tekst_pkt,boks_breidde,boks_høgde,sporsmal.at(3)},
-    //svaralt4_tekst{spm_tekst_pkt,boks_breidde,boks_høgde,sporsmal.at(4)}
 {   
     this->spm_boks.setText(sporsmal.at(0)); //Workaround, sidan programmet ikkje ville la me setje inn teksten sporsmal.at(0) direkte i initialiseringslista for some reason.
     //legg inn tekstboks og knappar initialisert over
@@ -27,15 +22,16 @@ Skuleprove::Skuleprove():
     spm_boks.setTextColor(farge.black);
     for (int i = 0; i<4; i++) {
         add(svaralt.at(i));
+        svaralt.at(i).setCallback(std::bind(Skuleprove::reg_vald_svaralt,this));
         svaralt.at(i).setButtonColor(farge.white);
-        svaralt.at(i).setButtonColorBorder(farge.white);
+        svaralt.at(i).setButtonColorBorder(farge.black);
         svaralt.at(i).setButtonColorHover(farge.white);
         svaralt.at(i).setButtonColorActive(farge.white);
         svaralt.at(i).setLabelColor(farge.black);
     //add(lever_prove);
     //lever_prove.setVisible(false);
 
-    //gir knappane funksjonalitet
+    //gir resten av knappane funksjonalitet
     bla_om.setCallback(std::bind(&Skuleprove::neste_side,this));
     lever_prove.setCallback(std::bind(&Skuleprove::lever,this));
     }
@@ -82,12 +78,12 @@ void Skuleprove::farg_kant_om_musepeker_på(int it) {
     bool inni_boks = ((x_diff >= 0) and (x_diff <= boks_breidde)) and ((y_diff >= 0) and (y_diff <= boks_høgde));
     if  (inni_boks) {
         markert = it;
-        svaralt.at(markert).setButtonColorBorder(farge.bisque);
+        svaralt.at(markert).setButtonColorBorder(farge.yellow_green);
         er_kant_farget.at(it) = true;
     }
     else {
         if (er_kant_farget.at(it) == true) {
-            svaralt.at(it).setButtonColorBorder(farge.white);
+            svaralt.at(it).setButtonColorBorder(farge.black);
             er_kant_farget.at(it) = false;
         }
     }
@@ -99,6 +95,8 @@ void Skuleprove::lever() {
 }
 
 void Skuleprove::neste_side() {
+    spm_nr += 1;
+    valde_svaralt.at(spm_nr) = 0; //vald svaralternativ 0 tyder at bruker ikkje har vald eit alternativ.
     sporsmal = hent_neste_sporsmal();
     if (sporsmal.at(0) == "ferdig") {
         bla_om.setVisible(false);
@@ -118,6 +116,28 @@ void Skuleprove::neste_side() {
         }
     }
 }
+
+void Skuleprove::reg_vald_svaralt() {
+    //sjekker kva boks musa er i idet knappen trykkes på og registrerer svaralternativ-nummeret
+    //inn i valde_svaralt-vectoren på indeksen som korresponderer med spørsmålnummeret.
+    if (get_mouse_coordinates().y >= (spm_pkt.y + 2*sep)) {
+        if (get_mouse_coordinates().y >= (spm_pkt.y + 3*sep)) {
+            if (get_mouse_coordinates().y >= (spm_pkt.y + 4*sep)) {
+                valde_svaralt.at(spm_nr) = 4;
+            }
+            else {
+                valde_svaralt.at(spm_nr) = 3;
+            } 
+        }
+        else {
+            valde_svaralt.at(spm_nr) = 2;
+        }
+    }
+    else {
+        valde_svaralt.at(spm_nr) = 1;
+    }
+}
+
 
 void gjer_skuleprove() {
     Skuleprove prove;

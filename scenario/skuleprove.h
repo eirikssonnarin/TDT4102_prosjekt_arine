@@ -17,6 +17,7 @@ private:
     TDT4102::TextBox spm_boks;
     std::array<std::string,5> sporsmal;
     std::array<bool,4> er_kant_farget;
+    std::vector<int> valde_svaralt; //registrerer kva svaralternativ brukaren vel undervegs i prøven
 
     static constexpr TDT4102::Point spm_pkt{100,100}; //punktet tekstboksen med spørsmålet tek utgongspunkt i (same for alle spørsmål)
     static constexpr TDT4102::Point lever_pkt{100,300};
@@ -29,6 +30,7 @@ private:
     std::array<TDT4102::Button,4> lag_svaraltknappar();
     void lever();
     void neste_side();
+    void reg_vald_svaralt();
 public:
     Skuleprove();
     void farg_kant_om_musepeker_på(int i);
