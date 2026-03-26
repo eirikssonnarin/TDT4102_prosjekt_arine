@@ -10,23 +10,31 @@
 
 class Skuleprove: public TDT4102::AnimationWindow { //AnimationWindow er public slik at me kan bruke AnimationWindow-funksjonane på Skuleprøve-objekt, t.d. i main()
 private:
-    int sporsmal_nr;
+    int spm_nr;
     std::filesystem::path spm_sti;
     std::ifstream hent_spm;
-    std::array<std::string,5> sporsmal;
-    static constexpr TDT4102::Point spm_pkt{100,100}; //punktet tekstboksen med spørsmålet tek utgongspunkt i (same for alle spørsmål)
     TDT4102::Point svaralt_pkt;
+    TDT4102::TextBox spm_boks;
+    std::array<std::string,5> sporsmal;
+    std::array<bool,4> er_kant_farget;
+
+    static constexpr TDT4102::Point spm_pkt{100,100}; //punktet tekstboksen med spørsmålet tek utgongspunkt i (same for alle spørsmål)
+    static constexpr TDT4102::Point lever_pkt{100,300};
     static constexpr int sep{100}; //separasjon mellom boksanes utgongspunkt i y-retning
     static constexpr int boks_breidde{500};
     static constexpr int boks_høgde{100};
-
-    std::array<bool,4> er_kant_farget;
+    static constexpr int antal_sider{2};
+    
     std::array<std::string,5> hent_neste_sporsmal();
-    std::array<TDT4102::TextBox,5> lag_tekstboksar();
+    std::array<TDT4102::Button,4> lag_svaraltknappar();
+    void lever();
+    void neste_side();
 public:
     Skuleprove();
     void farg_kant_om_musepeker_på(int i);
-    std::array<TDT4102::TextBox,5> spm_og_svaralt_boksar;
+    std::array<TDT4102::Button,4> svaralt;
+    TDT4102::Button lever_prove;
+    TDT4102::Button bla_om;
     TDT4102::Color farge;
 };
 
