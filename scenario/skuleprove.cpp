@@ -6,6 +6,7 @@ Skuleprove::Skuleprove():
     sporsmal_nr(0),
     spm_sti("./scenario_info/skuleprove_spm.txt"),
     hent_spm(spm_sti),
+    er_kant_farget{false,false,false,false},
     sporsmal{hent_neste_sporsmal()},
     spm_og_svaralt_boksar{lag_tekstboksar()}
     
@@ -60,17 +61,18 @@ std::array<TDT4102::TextBox,5> Skuleprove::lag_tekstboksar() {
 void Skuleprove::farg_kant_om_musepeker_på(int it) {
     TDT4102::Point mus_koord = get_mouse_coordinates();
     int x_diff = mus_koord.x-spm_pkt.x;
-    int y_diff = mus_koord.y-(spm_pkt.y-it*sep);
+    int y_diff = mus_koord.y-(spm_pkt.y+it*sep);
     int markert = 0;
     bool inni_boks = ((x_diff >= 0) and (x_diff <= boks_breidde)) and ((y_diff >= 0) and (y_diff <= boks_høgde));
     if  (inni_boks) {
         markert = it;
         spm_og_svaralt_boksar.at(markert).setBorderColor(farge.red);
+        er_kant_farget.at(it-1) = true;
     }
     else {
-        if (markert != 0) {
-            spm_og_svaralt_boksar.at(markert).setBorderColor(farge.black);
-            markert = 0;
+        if (er_kant_farget.at(it-1) == true) {
+            spm_og_svaralt_boksar.at(it).setBorderColor(farge.black);
+            er_kant_farget.at(it-1) = false;
         }
     }
     

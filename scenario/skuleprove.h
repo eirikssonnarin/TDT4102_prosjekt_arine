@@ -20,6 +20,7 @@ private:
     static constexpr int boks_breidde{500};
     static constexpr int boks_høgde{100};
 
+    std::array<bool,4> er_kant_farget;
     std::array<std::string,5> hent_neste_sporsmal();
     std::array<TDT4102::TextBox,5> lag_tekstboksar();
 public:
