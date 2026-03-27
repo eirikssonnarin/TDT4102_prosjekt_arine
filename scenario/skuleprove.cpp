@@ -14,6 +14,8 @@ Skuleprove::Skuleprove():
     svaralt{lag_svaraltknappar()}
 {   
     this->spm_boks.setText(sporsmal.at(0)); //Workaround, sidan programmet ikkje ville la me setje inn teksten sporsmal.at(0) direkte i initialiseringslista for some reason.
+    valde_svaralt.push_back(0);
+    
     //legg inn tekstboks og knappar initialisert over
     add(bla_om);
     add(spm_boks);
@@ -95,8 +97,10 @@ void Skuleprove::lever() {
 }
 
 void Skuleprove::neste_side() {
+    svaralt.at(valde_svaralt.at(spm_nr)-1).setButtonColor(farge.white);
+    svaralt.at(valde_svaralt.at(spm_nr)-1).setButtonColorHover(farge.white);
     spm_nr += 1;
-    valde_svaralt.at(spm_nr) = 0; //vald svaralternativ 0 tyder at bruker ikkje har vald eit alternativ.
+    valde_svaralt.push_back(0); //vald svaralternativ 0 tyder at bruker ikkje har vald eit alternativ.
     sporsmal = hent_neste_sporsmal();
     if (sporsmal.at(0) == "ferdig") {
         bla_om.setVisible(false);
@@ -120,6 +124,11 @@ void Skuleprove::neste_side() {
 void Skuleprove::reg_vald_svaralt() {
     //sjekker kva boks musa er i idet knappen trykkes på og registrerer svaralternativ-nummeret
     //inn i valde_svaralt-vectoren på indeksen som korresponderer med spørsmålnummeret.
+    if (valde_svaralt.at(spm_nr) != 0) {
+        svaralt.at(valde_svaralt.at(spm_nr)-1).setButtonColor(farge.white);
+        svaralt.at(valde_svaralt.at(spm_nr)-1).setButtonColorHover(farge.white);
+
+    }
     if (get_mouse_coordinates().y >= (spm_pkt.y + 2*sep)) {
         if (get_mouse_coordinates().y >= (spm_pkt.y + 3*sep)) {
             if (get_mouse_coordinates().y >= (spm_pkt.y + 4*sep)) {
@@ -136,16 +145,19 @@ void Skuleprove::reg_vald_svaralt() {
     else {
         valde_svaralt.at(spm_nr) = 1;
     }
+    svaralt.at(valde_svaralt.at(spm_nr)-1).setButtonColor(farge.blue);
+    svaralt.at(valde_svaralt.at(spm_nr)-1).setButtonColorHover(farge.blue);
+
 }
 
 
 void gjer_skuleprove() {
     Skuleprove prove;
+    //prove.setBackgroundColor(prove.farge.bisque);
     while (!prove.should_close()) {
         for (int i = 0; i<prove.svaralt.size(); i++) {
             prove.farg_kant_om_musepeker_på(i);
         }
         prove.next_frame();
     }
-    
 }
