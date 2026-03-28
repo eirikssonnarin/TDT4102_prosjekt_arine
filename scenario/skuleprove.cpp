@@ -8,6 +8,8 @@ Skuleprove::Skuleprove():
     bla_om{{700,600},200,50,"neste spørjesmål"},
     spm_sti{"./scenario_info/skuleprove_spm.txt"},
     hent_spm{spm_sti},
+    reg_sti{"./scenario_info/skuleprove_resultat.txt"},
+    reg_svaralt{reg_sti},
     er_kant_farget{false,false,false,false},
     sporsmal{hent_neste_sporsmal()},
     spm_boks{spm_pkt,boks_breidde,boks_høgde, ""},//static_cast<std::string>(sporsmal.at(0))},
@@ -93,14 +95,19 @@ void Skuleprove::farg_kant_om_musepeker_på(int it) {
 }
 
 void Skuleprove::lever() {
+    for (int i = 0; i<int(valde_svaralt.size()); i++) {
+        reg_svaralt << valde_svaralt.at(i) <<  ";";
+    }
+    reg_svaralt << std::endl;
     close();
 }
 
 void Skuleprove::neste_side() {
-    svaralt.at(valde_svaralt.at(spm_nr)-1).setButtonColor(farge.white);
-    svaralt.at(valde_svaralt.at(spm_nr)-1).setButtonColorHover(farge.white);
+    if (valde_svaralt.at(spm_nr) != 0) {
+        svaralt.at(valde_svaralt.at(spm_nr)-1).setButtonColor(farge.white);
+        svaralt.at(valde_svaralt.at(spm_nr)-1).setButtonColorHover(farge.white);
+    }
     spm_nr += 1;
-    valde_svaralt.push_back(0); //vald svaralternativ 0 tyder at bruker ikkje har vald eit alternativ.
     sporsmal = hent_neste_sporsmal();
     if (sporsmal.at(0) == "ferdig") {
         bla_om.setVisible(false);
@@ -114,6 +121,7 @@ void Skuleprove::neste_side() {
         lever_prove.setButtonColorActive(farge.sea_green);
     }
     else {
+        valde_svaralt.push_back(0); //vald svaralternativ 0 tyder at bruker ikkje har vald eit alternativ.
         spm_boks.setText(sporsmal.at(0));
         for (int i = 0; i<4; i++) {
             svaralt.at(i).setLabel(sporsmal.at(i+1));
@@ -127,7 +135,6 @@ void Skuleprove::reg_vald_svaralt() {
     if (valde_svaralt.at(spm_nr) != 0) {
         svaralt.at(valde_svaralt.at(spm_nr)-1).setButtonColor(farge.white);
         svaralt.at(valde_svaralt.at(spm_nr)-1).setButtonColorHover(farge.white);
-
     }
     if (get_mouse_coordinates().y >= (spm_pkt.y + 2*sep)) {
         if (get_mouse_coordinates().y >= (spm_pkt.y + 3*sep)) {
@@ -150,8 +157,12 @@ void Skuleprove::reg_vald_svaralt() {
 
 }
 
+std::vector<int> Skuleprove::get_results() {
+    return valde_svaralt;
+}
 
-void gjer_skuleprove() {
+
+std::vector<int> gjer_skuleprove() {
     Skuleprove prove;
     //prove.setBackgroundColor(prove.farge.bisque);
     while (!prove.should_close()) {
@@ -160,4 +171,5 @@ void gjer_skuleprove() {
         }
         prove.next_frame();
     }
+    return prove.get_results();
 }

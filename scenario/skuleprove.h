@@ -12,7 +12,9 @@ class Skuleprove: public TDT4102::AnimationWindow { //AnimationWindow er public 
 private:
     int spm_nr;
     std::filesystem::path spm_sti;
+    std::filesystem::path reg_sti;
     std::ifstream hent_spm;
+    std::ofstream reg_svaralt;
     TDT4102::Point svaralt_pkt;
     TDT4102::TextBox spm_boks;
     std::array<std::string,5> sporsmal;
@@ -38,6 +40,7 @@ public:
     TDT4102::Button lever_prove;
     TDT4102::Button bla_om;
     TDT4102::Color farge;
+    std::vector<int> get_results();
 };
 
-void gjer_skuleprove();
+std::vector<int> gjer_skuleprove();
