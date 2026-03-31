@@ -24,7 +24,10 @@ void Poeng::endre_suksess(int endring) {
 }
 
 std::array<TDT4102::TextBox,2> Poeng::poeng_endring_tekst() {
-    TDT4102::TextBox moral_poeng_tekst({50,10},200,100," -> ");
-    TDT4102::TextBox suksess_poeng_tekst({50,110},200,100," -> ");
+    int gamal_moral = moral;
+    int gamal_suksess = suksess;
+
+    TDT4102::TextBox moral_poeng_tekst({50,10},200,100,"   ->   ");
+    TDT4102::TextBox suksess_poeng_tekst({50,110},200,100,"   ->   ");
     return std::array<TDT4102::TextBox,2>{moral_poeng_tekst,suksess_poeng_tekst};
 }

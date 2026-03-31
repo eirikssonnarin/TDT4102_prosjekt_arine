@@ -45,14 +45,21 @@ std::array<std::string,5> Skuleprove::hent_neste_sporsmal() {
     std::array<std::string,5> spm;
     std::string spm_linje;
     std::getline(hent_spm,spm_linje);
+    //henter fasit på riktig alternativ (int som ligg heilt først på linja i .txt-fil)
+    std::cout << static_cast<int>((spm_linje.at(0)))-static_cast<int>('0') << std::endl;
+    fasit.push_back(static_cast<int>((spm_linje.at(0)))-static_cast<int>('0'));
+    std::cout << fasit.at(0) << std::endl;
+
     if (spm_linje == std::string("ferdig")) {
         spm.at(0) = spm_linje;
         return spm;
     }
-    int forste_char_indeks = 0;
+
+    //henter spørsmål og svaralternativ
+    int forste_char_indeks = 2; //indeksen der spørsmålet starter
     int registrerte_skiljer = 0;
-    for (int i = 0; i < int(spm_linje.size()); i++) {
-        if ((spm_linje[i]) == *";") {
+    for (int i = 2; i < static_cast<int>(spm_linje.size()); i++) {
+        if ((spm_linje[i]) == ';') {
             spm.at(registrerte_skiljer) = spm_linje.substr(forste_char_indeks,i-forste_char_indeks);
             forste_char_indeks = i+1; 
             registrerte_skiljer += 1;
@@ -95,8 +102,11 @@ void Skuleprove::farg_kant_om_musepeker_på(int it) {
 }
 
 void Skuleprove::lever() {
-    for (int i = 0; i<int(valde_svaralt.size()); i++) {
-        reg_svaralt << valde_svaralt.at(i) <<  ";";
+    //std::cout << fasit.at(0) << std::endl;
+    //std::cout << fasit.at(1) << std::endl;
+    //std::cout << static_cast<int>(valde_svaralt.size()) << std::endl;
+    for (int i = 0; i<static_cast<int>(valde_svaralt.size()); i++) {
+        reg_svaralt << fasit.at(i) << valde_svaralt.at(i) <<  ";";
     }
     reg_svaralt << std::endl;
     close();
@@ -110,6 +120,7 @@ void Skuleprove::neste_side() {
     spm_nr += 1;
     sporsmal = hent_neste_sporsmal();
     if (sporsmal.at(0) == "ferdig") {
+        //fasit.pop_back();
         bla_om.setVisible(false);
         spm_boks.setText("Du har svart på alle spørjesmåla.");
         for (int i = 0; i<4; i++) {

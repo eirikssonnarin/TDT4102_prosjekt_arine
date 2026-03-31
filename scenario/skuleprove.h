@@ -20,6 +20,7 @@ private:
     std::array<std::string,5> sporsmal;
     std::array<bool,4> er_kant_farget;
     std::vector<int> valde_svaralt; //registrerer kva svaralternativ brukaren vel undervegs i prøven
+    std::vector<int> fasit; //registrerer fasiten for kvart spørsmål hentet frå skuleprove_spm.txt
 
     static constexpr TDT4102::Point spm_pkt{100,100}; //punktet tekstboksen med spørsmålet tek utgongspunkt i (same for alle spørsmål)
     static constexpr TDT4102::Point lever_pkt{100,300};

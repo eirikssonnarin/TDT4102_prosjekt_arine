@@ -9,7 +9,7 @@ int main() {
     gjer_skuleprove();
     Poeng poeng;
     poeng.next_frame();
-    poeng.wait_for(5);
+    poeng.wait_for(1);
     //AnimationWindow vindu;
     //TDT4102::Slider {{100,100},500,100,1,99,50,1};
     //vindu.add(slider);
