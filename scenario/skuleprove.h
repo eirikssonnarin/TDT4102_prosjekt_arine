@@ -18,8 +18,8 @@ protected:
 private:
     int spm_nr;
     TDT4102::Point svaralt_pkt;
-    TDT4102::TextBox spm_boks;
     std::array<std::string,5> sporsmal;
+    TDT4102::TextBox spm_boks;
     std::array<bool,4> er_kant_farget;
     std::vector<int> valde_svaralt; //registrerer kva svaralternativ brukaren vel undervegs i prøven
     
@@ -46,9 +46,8 @@ public:
 
 template<typename T> void gjer_skuleprove() //template-funksjon som handterer GUI av Skuleprove-klasse og "barn" av Skuleprove
 { 
-    //prove.setBackgroundColor(prove.farge.bisque);
     T prove;
-    //Skuleprove prove;
+    prove.setBackgroundColor(prove.farge.white_smoke);
     while (!prove.should_close()) {
         for (int i = 0; i<prove.svaralt.size(); i++) {
             prove.farg_kant_om_musepeker_på(i);

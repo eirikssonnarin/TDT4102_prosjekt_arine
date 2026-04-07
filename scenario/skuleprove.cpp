@@ -12,25 +12,25 @@ Skuleprove::Skuleprove():
     reg_svaralt{reg_sti},
     er_kant_farget{false,false,false,false},
     sporsmal{hent_neste_sporsmal()},
-    spm_boks{spm_pkt,boks_breidde,boks_høgde, ""},//static_cast<std::string>(sporsmal.at(0))},
+    spm_boks{spm_pkt,boks_breidde,boks_høgde,sporsmal.at(0)},//static_cast<std::string>(sporsmal.at(0))},
     svaralt{lag_svaraltknappar()}
 {   
-    this->spm_boks.setText(sporsmal.at(0)); //Workaround, sidan programmet ikkje ville la me setje inn teksten sporsmal.at(0) direkte i initialiseringslista for some reason.
+    //this->spm_boks.setText(sporsmal.at(0)); //Workaround, sidan programmet ikkje ville la me setje inn teksten sporsmal.at(0) direkte i initialiseringslista for some reason.
     valde_svaralt.push_back(0);
     
     //legg inn tekstboks og knappar initialisert over
     add(bla_om);
     add(spm_boks);
-    spm_boks.setBorderColor(farge.white);
-    spm_boks.setBoxColor(farge.white);
+    spm_boks.setBorderColor(farge.white_smoke);
+    spm_boks.setBoxColor(farge.white_smoke);
     spm_boks.setTextColor(farge.black);
     for (int i = 0; i<4; i++) {
         add(svaralt.at(i));
         svaralt.at(i).setCallback(std::bind(Skuleprove::reg_vald_svaralt,this));
-        svaralt.at(i).setButtonColor(farge.white);
+        svaralt.at(i).setButtonColor(farge.white_smoke);
         svaralt.at(i).setButtonColorBorder(farge.black);
-        svaralt.at(i).setButtonColorHover(farge.white);
-        svaralt.at(i).setButtonColorActive(farge.white);
+        svaralt.at(i).setButtonColorHover(farge.white_smoke);
+        svaralt.at(i).setButtonColorActive(farge.white_smoke);
         svaralt.at(i).setLabelColor(farge.black);
     //add(lever_prove);
     //lever_prove.setVisible(false);
@@ -102,9 +102,6 @@ void Skuleprove::farg_kant_om_musepeker_på(int it) {
 }
 
 void Skuleprove::lever() {
-    //std::cout << fasit.at(0) << std::endl;
-    //std::cout << fasit.at(1) << std::endl;
-    //std::cout << static_cast<int>(valde_svaralt.size()) << std::endl;
     reg_svaralt << ';';
     for (int i = 0; i<static_cast<int>(valde_svaralt.size()); i++) {
         reg_svaralt <<  valde_svaralt.at(i);
@@ -124,6 +121,8 @@ void Skuleprove::neste_side() {
         //fasit.pop_back();
         bla_om.setVisible(false);
         spm_boks.setText("Du har svart på alle spørjesmåla.");
+        spm_boks.setBoxColor(farge.white_smoke);
+        spm_boks.setBorderColor(farge.white_smoke);
         for (int i = 0; i<4; i++) {
             svaralt.at(i).setVisible(false);
         }
@@ -152,8 +151,8 @@ void Skuleprove::reg_vald_svaralt() {
     //sjekker kva boks musa er i idet knappen trykkes på og registrerer svaralternativ-nummeret
     //inn i valde_svaralt-vectoren på indeksen som korresponderer med spørsmålnummeret.
     if (valde_svaralt.at(spm_nr) != 0) {
-        svaralt.at(valde_svaralt.at(spm_nr)-1).setButtonColor(farge.white);
-        svaralt.at(valde_svaralt.at(spm_nr)-1).setButtonColorHover(farge.white);
+        svaralt.at(valde_svaralt.at(spm_nr)-1).setButtonColor(farge.white_smoke);
+        svaralt.at(valde_svaralt.at(spm_nr)-1).setButtonColorHover(farge.white_smoke);
     }
     if (get_mouse_coordinates().y >= (spm_pkt.y + 2*sep)) {
         if (get_mouse_coordinates().y >= (spm_pkt.y + 3*sep)) {
