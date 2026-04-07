@@ -9,19 +9,20 @@
 #include <fstream>
 
 class Skuleprove: public TDT4102::AnimationWindow { //AnimationWindow er public slik at me kan bruke AnimationWindow-funksjonane på Skuleprøve-objekt, t.d. i main()
-private:
-    int spm_nr;
+protected:
     std::filesystem::path spm_sti;
     std::filesystem::path reg_sti;
     std::ifstream hent_spm;
-    std::ofstream reg_svaralt;
+    std::ofstream reg_svaralt; // ofstream for å registrere fasiten for kvart spørsmål hentet frå skuleprove_spm.txt
+    
+private:
+    int spm_nr;
     TDT4102::Point svaralt_pkt;
     TDT4102::TextBox spm_boks;
     std::array<std::string,5> sporsmal;
     std::array<bool,4> er_kant_farget;
     std::vector<int> valde_svaralt; //registrerer kva svaralternativ brukaren vel undervegs i prøven
-    std::vector<int> fasit; //registrerer fasiten for kvart spørsmål hentet frå skuleprove_spm.txt
-
+    
     static constexpr TDT4102::Point spm_pkt{100,100}; //punktet tekstboksen med spørsmålet tek utgongspunkt i (same for alle spørsmål)
     static constexpr TDT4102::Point lever_pkt{100,300};
     static constexpr int sep{100}; //separasjon mellom boksanes utgongspunkt i y-retning
@@ -41,7 +42,17 @@ public:
     TDT4102::Button lever_prove;
     TDT4102::Button bla_om;
     TDT4102::Color farge;
-    std::vector<int> get_results();
 };
 
-std::vector<int> gjer_skuleprove();
+template<typename T> void gjer_skuleprove() //template-funksjon som handterer GUI av Skuleprove-klasse og "barn" av Skuleprove
+{ 
+    //prove.setBackgroundColor(prove.farge.bisque);
+    T prove;
+    //Skuleprove prove;
+    while (!prove.should_close()) {
+        for (int i = 0; i<prove.svaralt.size(); i++) {
+            prove.farg_kant_om_musepeker_på(i);
+        }
+        prove.next_frame();
+    }
+}

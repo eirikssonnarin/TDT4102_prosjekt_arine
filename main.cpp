@@ -6,7 +6,8 @@
 
 // C++ programs start by executing the function main
 int main() {
-    gjer_skuleprove();
+    //gjer_skuleprove<Skuleprove>();
+    gjer_skuleprove<Skuleprove>();
     Poeng poeng;
     poeng.next_frame();
     poeng.wait_for(1);

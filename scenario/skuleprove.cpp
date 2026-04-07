@@ -6,9 +6,9 @@ Skuleprove::Skuleprove():
     svaralt_pkt{spm_pkt},
     lever_prove{lever_pkt,boks_breidde,boks_høgde,"Lever prøve"},
     bla_om{{700,600},200,50,"neste spørjesmål"},
-    spm_sti{"./scenario_info/skuleprove_spm.txt"},
+    spm_sti{"C:/GitHub/TDT4102_prosjekt_arine/scenario_info/skuleprove_spm.txt"},
     hent_spm{spm_sti},
-    reg_sti{"./scenario_info/skuleprove_resultat.txt"},
+    reg_sti{"C:/GitHub/TDT4102_prosjekt_arine/scenario_info/skuleprove_resultat.txt"},
     reg_svaralt{reg_sti},
     er_kant_farget{false,false,false,false},
     sporsmal{hent_neste_sporsmal()},
@@ -45,15 +45,15 @@ std::array<std::string,5> Skuleprove::hent_neste_sporsmal() {
     std::array<std::string,5> spm;
     std::string spm_linje;
     std::getline(hent_spm,spm_linje);
-    //henter fasit på riktig alternativ (int som ligg heilt først på linja i .txt-fil)
-    std::cout << static_cast<int>((spm_linje.at(0)))-static_cast<int>('0') << std::endl;
-    fasit.push_back(static_cast<int>((spm_linje.at(0)))-static_cast<int>('0'));
-    std::cout << fasit.at(0) << std::endl;
-
+    
     if (spm_linje == std::string("ferdig")) {
         spm.at(0) = spm_linje;
         return spm;
     }
+
+    //henter fasit på riktig alternativ (int som ligg heilt først på linja i .txt-fil)
+    std::cout << static_cast<int>((spm_linje.at(0)))-static_cast<int>('0') << std::endl;
+    reg_svaralt << static_cast<int>((spm_linje.at(0)))-static_cast<int>('0');
 
     //henter spørsmål og svaralternativ
     int forste_char_indeks = 2; //indeksen der spørsmålet starter
@@ -105,10 +105,11 @@ void Skuleprove::lever() {
     //std::cout << fasit.at(0) << std::endl;
     //std::cout << fasit.at(1) << std::endl;
     //std::cout << static_cast<int>(valde_svaralt.size()) << std::endl;
+    reg_svaralt << ';';
     for (int i = 0; i<static_cast<int>(valde_svaralt.size()); i++) {
-        reg_svaralt << fasit.at(i) << valde_svaralt.at(i) <<  ";";
+        reg_svaralt <<  valde_svaralt.at(i);
     }
-    reg_svaralt << std::endl;
+    reg_svaralt << ';' << std::endl;
     close();
 }
 
@@ -163,24 +164,8 @@ void Skuleprove::reg_vald_svaralt() {
     else {
         valde_svaralt.at(spm_nr) = 1;
     }
-    svaralt.at(valde_svaralt.at(spm_nr)-1).setButtonColor(farge.blue);
-    svaralt.at(valde_svaralt.at(spm_nr)-1).setButtonColorHover(farge.blue);
+    svaralt.at(valde_svaralt.at(spm_nr)-1).setButtonColor(farge.turquoise);
+    svaralt.at(valde_svaralt.at(spm_nr)-1).setButtonColorHover(farge.turquoise);
 
 }
 
-std::vector<int> Skuleprove::get_results() {
-    return valde_svaralt;
-}
-
-
-std::vector<int> gjer_skuleprove() {
-    Skuleprove prove;
-    //prove.setBackgroundColor(prove.farge.bisque);
-    while (!prove.should_close()) {
-        for (int i = 0; i<prove.svaralt.size(); i++) {
-            prove.farg_kant_om_musepeker_på(i);
-        }
-        prove.next_frame();
-    }
-    return prove.get_results();
-}
