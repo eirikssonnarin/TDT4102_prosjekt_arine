@@ -98,7 +98,6 @@ void Skuleprove::farg_kant_om_musepeker_på(int it) {
             er_kant_farget.at(it) = false;
         }
     }
-    
 }
 
 void Skuleprove::lever() {

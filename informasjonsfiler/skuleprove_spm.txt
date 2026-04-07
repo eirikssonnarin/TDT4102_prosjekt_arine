@@ -1,0 +1,4 @@
+3;x^2 = -1. Kva er x?; x = 0; x = y; x = i; x = +(-(-1));
+1;Fisk er sunt.;Sant;Usant;
+1;Kva åt eg til frukost i dag?; IDK; ansjos; mor di; eg har aldri vore i dag;
+ferdig
