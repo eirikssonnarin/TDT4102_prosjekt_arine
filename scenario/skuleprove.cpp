@@ -137,6 +137,13 @@ void Skuleprove::neste_side() {
         spm_boks.setText(sporsmal.at(0));
         for (int i = 0; i<4; i++) {
             svaralt.at(i).setLabel(sporsmal.at(i+1));
+            //gjer knappar der svaralternativet mangler "usynlege":
+            if (sporsmal.at(i+1) == "") {
+                svaralt.at(i).setVisible(false);
+            }
+            else {
+                svaralt.at(i).setVisible(true); //passer på så alle svaralternativ som skal vere synlege er synlege
+            }
         }
     }
 }
