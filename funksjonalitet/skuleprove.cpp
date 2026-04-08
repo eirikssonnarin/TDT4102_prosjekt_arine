@@ -1,14 +1,12 @@
 #include "skuleprove.h"
 
-Skuleprove::Skuleprove():
+Skuleprove::Skuleprove(std::filesystem::path spm_sti, std::filesystem::path reg_sti):
     AnimationWindow{}, //bruker standarkonstruktøren til AnimationWindow
     spm_nr{0},
     svaralt_pkt{spm_pkt},
     lever_prove{lever_pkt,boks_breidde,boks_høgde,"Lever prøve"},
     bla_om{{700,600},200,50,"neste spørjesmål"},
-    spm_sti{"C:/GitHub/TDT4102_prosjekt_arine/informasjonsfiler/skuleprove_spm.txt"},
     hent_spm{spm_sti},
-    reg_sti{"C:/GitHub/TDT4102_prosjekt_arine/informasjonsfiler/skuleprove_resultat.txt"},
     reg_svaralt{reg_sti},
     er_kant_farget{false,false,false,false},
     sporsmal{hent_neste_sporsmal()},
@@ -52,7 +50,7 @@ std::array<std::string,5> Skuleprove::hent_neste_sporsmal() {
     }
 
     //henter fasit på riktig alternativ (int som ligg heilt først på linja i .txt-fil)
-    std::cout << static_cast<int>((spm_linje.at(0)))-static_cast<int>('0') << std::endl;
+    //std::cout << static_cast<int>((spm_linje.at(0)))-static_cast<int>('0') << std::endl;
     reg_svaralt << static_cast<int>((spm_linje.at(0)))-static_cast<int>('0');
 
     //henter spørsmål og svaralternativ

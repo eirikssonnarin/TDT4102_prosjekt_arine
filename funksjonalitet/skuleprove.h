@@ -10,8 +10,6 @@
 
 class Skuleprove: public TDT4102::AnimationWindow { //AnimationWindow er public slik at me kan bruke AnimationWindow-funksjonane på Skuleprøve-objekt, t.d. i main()
 protected:
-    std::filesystem::path spm_sti;
-    std::filesystem::path reg_sti;
     std::ifstream hent_spm;
     std::ofstream reg_svaralt; // ofstream for å registrere fasiten for kvart spørsmål hentet frå skuleprove_spm.txt
     
@@ -36,7 +34,7 @@ private:
     void neste_side();
     void reg_vald_svaralt();
 public:
-    Skuleprove();
+    Skuleprove(std::filesystem::path spm_sti = "C:/GitHub/TDT4102_prosjekt_arine/info_filer/skuleprove_spm.txt", std::filesystem::path reg_sti = "C:/GitHub/TDT4102_prosjekt_arine/info_filer/skuleprove_resultat.txt");
     void farg_kant_om_musepeker_på(int i);
     std::array<TDT4102::Button,4> svaralt;
     TDT4102::Button lever_prove;
