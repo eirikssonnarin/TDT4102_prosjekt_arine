@@ -35,8 +35,18 @@ private:
     static constexpr TDT4102::Point anim_pkt{650,200};
     static constexpr int anim_størrelse{300};
 
-    void hent_anim_info();
+    void hent_ny_info();
     void tolk_figur_spesifik(int fig_nr);
+
+    virtual void hent_ny_test() override {
+    anim_info_vector.resize(0);
+    std::string figur;
+    std::getline(anim_info,figur);
+    while (figur != "test over") {
+        anim_info_vector.push_back(figur);
+        std::getline(anim_info,figur);
+    }
+    }
     
 public:
     Obs_test(std::filesystem::path spm_fil = "C:/GitHub/TDT4102_prosjekt_arine/info_filer/obs_test_spm.txt"
@@ -46,14 +56,16 @@ public:
     virtual void koyr_test() override {
         //Stopwatch tid;
         //tid.start();
-        draw_line(anim_pkt,{anim_pkt.x+anim_størrelse,anim_pkt.y});
-        draw_line({anim_pkt.x+anim_størrelse,anim_pkt.y},{anim_pkt.x+anim_størrelse,anim_pkt.y+anim_størrelse});
-        draw_line({anim_pkt.x+anim_størrelse,anim_pkt.y+anim_størrelse},{anim_pkt.x,anim_pkt.y+anim_størrelse});
-        draw_line({anim_pkt.x,anim_pkt.y+anim_størrelse},anim_pkt);
+        if (sporsmal.at(0) != "ferdig") {
+            draw_line(anim_pkt,{anim_pkt.x+anim_størrelse,anim_pkt.y});
+            draw_line({anim_pkt.x+anim_størrelse,anim_pkt.y},{anim_pkt.x+anim_størrelse,anim_pkt.y+anim_størrelse});
+            draw_line({anim_pkt.x+anim_størrelse,anim_pkt.y+anim_størrelse},{anim_pkt.x,anim_pkt.y+anim_størrelse});
+            draw_line({anim_pkt.x,anim_pkt.y+anim_størrelse},anim_pkt);
 
-        for (int i = 0; i<static_cast<int>(anim_info_vector.size()); i++) {
-            figur_spesifik.resize(0);
-            tolk_figur_spesifik(i);
+            for (int i = 0; i<static_cast<int>(anim_info_vector.size()); i++) {
+                figur_spesifik.resize(0);
+                tolk_figur_spesifik(i);
+            }
         }
     }
 };

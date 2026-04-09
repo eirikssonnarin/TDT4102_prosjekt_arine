@@ -63,6 +63,8 @@ std::array<std::string,5> Skuleprove::hent_neste_sporsmal() {
             registrerte_skiljer += 1;
         }
     }
+
+    hent_ny_test(); //Kun relevant for Klasser som arver frå Skuleprove, der funksjonen er definert.
     return spm;
 }
 
@@ -115,7 +117,7 @@ void Skuleprove::neste_side() {
     spm_nr += 1;
     sporsmal = hent_neste_sporsmal();
     if (sporsmal.at(0) == "ferdig") {
-        //fasit.pop_back();
+        //set opp siste sida
         bla_om.setVisible(false);
         spm_boks.setText("Du har svart på alle spørjesmåla.");
         spm_boks.setBoxColor(farge.white_smoke);

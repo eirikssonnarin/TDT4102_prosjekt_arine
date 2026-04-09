@@ -1,5 +1,7 @@
 raud;trekant;1,2,;45,20,50,30,60,25,;
 gul;kvadrat;0,3,;40,120,;50;
 blaa;sirkel;0,2,;150,90,;40;
-test_over
-prove slutt
+test over
+lilla;kvadrat;0,3,;200,150,;70
+test over
+test over

@@ -7,19 +7,11 @@ Skuleprove{spm_fil,resultat_fil},
 spel_anim_knapp{anim_pkt,anim_størrelse,anim_størrelse,"Spel animasjon igjen"},
 anim_info{animasjon_fil}
 {
-    hent_anim_info();
+    hent_ny_test();
     //add(spel_anim_knapp);
 }
 
-void Obs_test::hent_anim_info() {
-    anim_info_vector.resize(0);
-    std::string figur;
-    std::getline(anim_info,figur);
-    while (figur != "test_over") {
-        anim_info_vector.push_back(figur);
-        std::getline(anim_info,figur);
-    }
-}
+
 
 void Obs_test::tolk_figur_spesifik(int fig_nr) {
     int forste_char_indeks = 0; //indeksen etter forrige registrerte skilje
@@ -51,6 +43,8 @@ void Obs_test::tolk_figur_spesifik(int fig_nr) {
     }
 
     //teikner sjølve figuren
+    //try-catch blokken fanger det opp dersom det er feil i ein figurdefinisjon i obs_test_anim.txt fila slik at det oppstår std::out_of_range exception
+    try{
     switch (static_cast<int>(string_til_figur_type.at(figur_spesifik.at(1)))) {
         case 0: //lager ein trekant
             draw_triangle(fig_pkt.at(0),fig_pkt.at(1),fig_pkt.at(2),string_til_figur_farge.at(figur_spesifik.at(0)));
@@ -61,5 +55,11 @@ void Obs_test::tolk_figur_spesifik(int fig_nr) {
         case 2: //lager eit kvadrat
             draw_rectangle(fig_pkt.at(0),std::stoi(figur_spesifik.at(4)),std::stoi(figur_spesifik.at(4)),string_til_figur_farge.at(figur_spesifik.at(0)));
             break;
+    }
     }   
+    catch(std::out_of_range& exc) {
+        std::cout << "Det er feil med definisjonen i .txt-fila av figur nr. " << fig_nr + 1 << " på dette spørjesmålet. Går vidare til neste spørjesmål." << std::endl;
+        valde_svaralt.push_back(0);
+        neste_side();
+    }
 }
