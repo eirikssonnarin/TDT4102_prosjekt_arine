@@ -12,7 +12,7 @@ class Skuleprove: public TDT4102::AnimationWindow { //AnimationWindow er public 
 protected:
     std::ifstream hent_spm;
     std::ofstream reg_svaralt; // ofstream for å registrere fasiten for kvart spørsmål hentet frå skuleprove_spm.txt
-    
+
 private:
     int spm_nr;
     TDT4102::Point svaralt_pkt;
@@ -33,22 +33,29 @@ private:
     void lever();
     void neste_side();
     void reg_vald_svaralt();
+    
 public:
-    Skuleprove(std::filesystem::path spm_sti = "C:/GitHub/TDT4102_prosjekt_arine/info_filer/skuleprove_spm.txt", std::filesystem::path reg_sti = "C:/GitHub/TDT4102_prosjekt_arine/info_filer/skuleprove_resultat.txt");
-    void farg_kant_om_musepeker_på(int i);
+    Skuleprove(std::filesystem::path spm_sti = "C:/GitHub/TDT4102_prosjekt_arine/info_filer/skuleprove_spm.txt"
+        , std::filesystem::path reg_sti = "C:/GitHub/TDT4102_prosjekt_arine/info_filer/skuleprove_resultat.txt");
+    void farg_kant_om_musepeker_paa(int i);
     std::array<TDT4102::Button,4> svaralt;
     TDT4102::Button lever_prove;
     TDT4102::Button bla_om;
     TDT4102::Color farge;
+
+    virtual void koyr_test() {
+        //gjer ingenting
+    }
 };
 
-template<typename T> void gjer_skuleprove() //template-funksjon som handterer GUI av Skuleprove-klasse og "barn" av Skuleprove
+template<typename T> void gjer_prove() //template-funksjon som handterer GUI av Skuleprove-klasse og "barn" av Skuleprove
 { 
     T prove;
     prove.setBackgroundColor(prove.farge.white_smoke);
     while (!prove.should_close()) {
-        for (int i = 0; i<prove.svaralt.size(); i++) {
-            prove.farg_kant_om_musepeker_på(i);
+        for (int i = 0; i<static_cast<int>(prove.svaralt.size()); i++) {
+            prove.farg_kant_om_musepeker_paa(i);
+            prove.koyr_test();
         }
         prove.next_frame();
     }

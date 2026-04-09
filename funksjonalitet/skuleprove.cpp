@@ -79,7 +79,7 @@ std::array<TDT4102::Button,4> Skuleprove::lag_svaraltknappar() {
     return knappar;
 }
 
-void Skuleprove::farg_kant_om_musepeker_på(int it) {
+void Skuleprove::farg_kant_om_musepeker_paa(int it) {
     TDT4102::Point mus_koord = get_mouse_coordinates();
     int x_diff = mus_koord.x-spm_pkt.x;
     int y_diff = mus_koord.y-(spm_pkt.y+(it+1)*sep);
