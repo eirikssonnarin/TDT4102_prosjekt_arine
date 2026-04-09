@@ -1,7 +1,11 @@
-raud;trekant;1,2,;45,20,50,30,60,25,;
-gul;kvadrat;0,3,;40,120,;50;
-blaa;sirkel;0,2,;150,90,;40;
+raud;trekant;1;2,;45,20,50,30,60,25,;
+raud;trekant;0;2,;95,30,75,30,30,100,;
+raud;trekant;2;3,;111,100,136,89,130,105,;
+gul;kvadrat;0;3,;40,120,;50;
+blaa;sirkel;0;2.5,;150,90,;40;
 test over
-lilla;kvadrat;0,3,;200,150,;70
+lilla;kvadrat;0;3,;200,150,;70
+test over
+lilla;kvadrat;1.5;3,;200,150,;70;
 test over
 test over

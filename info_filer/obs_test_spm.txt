@@ -1,4 +1,5 @@
-2;Kor mange raude trekanter kan du sjå?;8;6;7;9;
+2;Kor mange raude trekanter kan du sjå?;5;3;4;2;
+0;Kva farge er sirkelen?;blå;raud;oransje;grøn;
 0;Kva farge er sirkelen?;blå;raud;oransje;grøn;
 1;Kor mange kvite kvadrat ser du?;1;2;0;9999;
 ferdig

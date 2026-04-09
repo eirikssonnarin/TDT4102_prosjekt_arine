@@ -25,6 +25,7 @@ const std::map<std::string,figur_type> string_til_figur_type {
 class Obs_test: public Skuleprove { //Observasjonstestklasse, som arver frå Skuleprove
 private:
     bool snudd;
+    Stopwatch tid;
     TDT4102::Button spel_anim_knapp;
     std::vector<std::string> anim_info_vector;
     std::vector<std::string> figur_spesifik;
@@ -37,8 +38,11 @@ private:
 
     void hent_ny_info();
     void tolk_figur_spesifik(int fig_nr);
+    void restart_anim();
 
     virtual void hent_ny_test() override {
+    tid.start();
+    spel_anim_knapp.setVisible(false);
     anim_info_vector.resize(0);
     std::string figur;
     std::getline(anim_info,figur);
@@ -54,8 +58,6 @@ public:
     , std::filesystem::path resultat_fil = "C:/GitHub/TDT4102_prosjekt_arine/info_filer/obs_test_res.txt");
     
     virtual void koyr_test() override {
-        //Stopwatch tid;
-        //tid.start();
         if (sporsmal.at(0) != "ferdig") {
             draw_line(anim_pkt,{anim_pkt.x+anim_størrelse,anim_pkt.y});
             draw_line({anim_pkt.x+anim_størrelse,anim_pkt.y},{anim_pkt.x+anim_størrelse,anim_pkt.y+anim_størrelse});
