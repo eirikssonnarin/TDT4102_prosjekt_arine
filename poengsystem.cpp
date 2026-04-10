@@ -1,33 +1,45 @@
 #pragma once
 #include "poengsystem.h"
 
-Poeng::Poeng():
-AnimationWindow{1000,100,300,200," "},
-moral{50},
-suksess{50},
-jukser{false},
-poeng_tekst{poeng_endring_tekst()}
+Poeng::Poeng(std::filesystem::path fasit_og_svar_fil):
+AnimationWindow{100,100,400,300," "},
+hent_resultat{fasit_og_svar_fil},
+poeng_sum{0},
+//suksess{50},
+//jukser{false},
+fasit_og_svar{hent_fasit_og_svar()},
+vis_poeng_res{poeng_sum_tekst()}
 {
-    for (int i = 0; i<int(poeng_tekst.size()); i++) {  
-        add(poeng_tekst.at(i));
-        poeng_tekst.at(i).setBoxColor(farge.white);
-        //poeng_tekst.at(i).setVisible(true);
+    add(vis_poeng_res);
+    vis_poeng_res.setBoxColor(farge.white);
+    vis_poeng_res.setTextColor(farge.black);
+}
+
+TDT4102::TextBox Poeng::poeng_sum_tekst() {
+    std::string tekst = "Din poengsum er " + std::to_string(poeng_sum) + " av " + std::to_string(maks_poeng_sum);
+    TDT4102::TextBox poeng_sum_tekstboks({0,0},400,300,tekst);
+    //TDT4102::TextBox suksess_poeng_tekst({50,110},200,100,"   ->   ");
+    return poeng_sum_tekstboks;
+}
+
+ std::array<std::string,2> Poeng::hent_fasit_og_svar() {
+    std::string res_linje;
+    std::getline(hent_resultat,res_linje);
+    std::array<std::string,2> res_arr;
+    for (int i = 0; i< static_cast<int>(res_linje.size()); i++) {  
+        if (res_linje.at(i) == ';') {
+            res_arr.at(0) = res_linje.substr(0,i);
+            res_arr.at(1) = res_linje.substr(i+1,static_cast<int>(res_linje.size()));
+        }
     }
-}
-
-void Poeng::endre_moral(int endring) {
-    moral += endring;
-}
-
-void Poeng::endre_suksess(int endring) {
-    suksess += endring;
-}
-
-std::array<TDT4102::TextBox,2> Poeng::poeng_endring_tekst() {
-    int gamal_moral = moral;
-    int gamal_suksess = suksess;
-
-    TDT4102::TextBox moral_poeng_tekst({50,10},200,100,"   ->   ");
-    TDT4102::TextBox suksess_poeng_tekst({50,110},200,100,"   ->   ");
-    return std::array<TDT4102::TextBox,2>{moral_poeng_tekst,suksess_poeng_tekst};
+    //definerer maksimal poengutteljing
+    maks_poeng_sum = fasit_og_svar.at(0).size();
+    
+    //teljer opp kor mange poeng brukaren fekk
+    for (int i=0; i< static_cast<int>(res_arr.at(0).size()); i++) {
+        if (res_arr.at(0)[i] == res_arr.at(1)[i]) {
+            poeng_sum += 1;
+        }
+    }
+    return res_arr;
 }

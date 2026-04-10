@@ -7,11 +7,12 @@
 
 // C++ programs start by executing the function main
 int main() {
-    //gjer_prove<Skuleprove>();
+    gjer_prove<Skuleprove>();
+    Poeng poeng_skuleprove("C:/GitHub/TDT4102_prosjekt_arine/info_filer/skuleprove_resultat.txt");
+    poeng_skuleprove.wait_for_close();
     gjer_prove<Obs_test>();
-    //Poeng poeng;
-    //poeng.next_frame();
-    //poeng.wait_for(1);
+    Poeng poeng_obs_test("C:/GitHub/TDT4102_prosjekt_arine/info_filer/obs_test_res.txt");
+    poeng_obs_test.wait_for_close();
     return 0;
 } 
 

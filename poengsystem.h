@@ -5,20 +5,24 @@
 #pragma once
 #include "AnimationWindow.h"
 #include "widgets/TextBox.h"
+#include <fstream>
+#include <iostream>
 
 class Poeng: public TDT4102::AnimationWindow {
 private:
+    std::ifstream hent_resultat;
     TDT4102::Color farge;
-    int moral;
-    int suksess;
-    bool jukser;
-    std::array<TDT4102::TextBox,2> poeng_tekst;
+    int poeng_sum;
+    //int suksess;
+    int maks_poeng_sum;
+    //bool jukser;
+    std::array<std::string,2> fasit_og_svar;
+    TDT4102::TextBox vis_poeng_res;
+
+    std::array<std::string,2> hent_fasit_og_svar();
 public:
-    Poeng(); //konstruktør
-    std::array<TDT4102::TextBox,2> poeng_endring_tekst();
-    void vis_poeng_endring();
-    //funksjonar som endrer poengsum undervegs i spelet
-    void endre_moral(int endring); 
-    void endre_suksess(int endring);
+    Poeng(std::filesystem::path fasit_og_svar_fil); //konstruktør
+    TDT4102::TextBox poeng_sum_tekst();
+    void vis_poeng_sum();
 };
 

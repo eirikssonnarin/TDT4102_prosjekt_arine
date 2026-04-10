@@ -105,7 +105,6 @@ void Skuleprove::lever() {
     for (int i = 0; i<static_cast<int>(valde_svaralt.size()); i++) {
         reg_svaralt <<  valde_svaralt.at(i);
     }
-    reg_svaralt << ';' << std::endl;
     close();
 }
 
