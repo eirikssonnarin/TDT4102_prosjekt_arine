@@ -1,5 +1,5 @@
 #include "std_lib_facilities.h"
-#include "poengsystem.h"
+#include "funksjonalitet/poengsystem.h"
 #include "funksjonalitet/skuleprove.h"
 #include "funksjonalitet/observasjons_test.h"
 

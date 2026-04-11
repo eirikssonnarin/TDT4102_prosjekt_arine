@@ -1,4 +1,33 @@
 Dokumentasjon
 
 
-Stopwatch.h og Stopwatch.cpp er hentet frå øving 9, og er ikkje skrive av meg. Koden i desse filane skal altså ikkje vurderast, men eg tenkte at det er rimeleg at eg kan bruke funksjonaliteten frå Stopwatch-klassen, i og med at me har gjort det aktivt tidlegare i semesteret.
+
+Om prosjektet:
+
+Prosjektet tek utgongspunkt i Blank Project prosjekttemplaten som er gitt i faget. 
+Prosjektet gir funksjonalitet for at brukar kan gjennomføre ein fleirvalsprøve i eit GUI-vindauge. Det er to typer testar; ved å køyre gjer_prove-templaten med Skuleprove-klassen som typename får brukaren ein "rein" spørsmål-og-svar type prøve, medan dersom ein køyrer templaten med Obs_test-klassen, (som arver frå Skuleprove,) som typename får ein ein prøve der spørsmålet er knyttet til ein visuell animasjon som visast i same vindauget.
+
+
+
+Programmets struktur:
+
+I main.cpp køyrast funksjonstemplaten gjer_prove definert i skuleprove.h. Då opprettast GUIen slik at brukaren kan gjennomføre den aktuelle prøven. Etter kvar gjennomkøyring av gjer_prove opprettast ein instans av Poeng-klassen slik at brukaren kan sjå poengsummen sin etter gjennomført prøve.
+
+I mappa funksjonalitet finn me filane skuleprove.cpp/.h, observasjonstest.cpp/.h og poengsystem.cpp/.h der dei aktuelle eigendefinerte objekta ligg. 
+skuleprove.cpp/.h definererer klassen Skuleprove, som arver frå AnimationWindow. Den les spørsmål, svaralternativ og fasit frå ein .txt-fil og let brukaren trykkje på det svaralternativet dei vil før dei går vidare til neste spørjesmål. fasit og valde svaralternativ vert lagra i ein ny .txt-fil slik at resultatet kan aksesserast etter at Skuleprove-instansen har vorte destruert. I skuleprove.h finn me også funksjonstemplaten gjer_skuleprove som kan ta inn ein skuleprove-liknande type (typen må innehalde medlemsfunksjonar som samsvarer med dei som brukast i funksjonen). Denne templaten handterer sjølve opprettinga og køyringa av GUIet.
+poengsystem.cpp/.h definerer klassen Poeng, som arver frå AnimationWindow. Poeng tek inn resultatet frå ein prøve i form av ein .txt-fil og oppretter eit GUI med ein tekstboks der poengsummen brukaren fekk på den aktuelle prøven står.
+observasjons_test.cpp/.h definerer klassen Obs_test, som arver frå Skuleprove. Obs_test les frå ein ekstra .txt-fil som gir informasjon om animasjonar som skal spelast i same GUI som det relevant spørsmålet. Animasjonane består av figurar som dukker opp og forsvinner i løpet av eit 5 sekunders vindauge.Brukaren kan spele av animasjonen på nytt eit vilkårleg antal gonger. For å oppnå denne effekten overrider Obs_test funksjonaliteten av dei virtuelle funksjonane hent_ny_test() og koyr_test() frå Skuleprove (gjer ingenting i Skuleprove) som opptrer henholdsvis i medlemsfunksjonen Skuleprove::hent_neste_sporsmal() og gjer_prove()-templaten.
+
+I mappa ikkje_til_vurdering_kode finn ein Stopwatch.h og Stopwatch.cpp, som er hentet frå øving 9, og er ikkje skrive av meg. Koden i desse filane skal altså ikkje vurderast, men eg tenkte at det er rimeleg at eg kan bruke funksjonaliteten frå Stopwatch-klassen, i og med at me har gjort det aktivt tidlegare i semesteret.
+
+I mappa info_filer finn me .txt-filane som brukast i programmet. Det er formatert på ein spesifikk måte slik at programmet kan lese ut informasjonen.
+Kvar linje av filane som ender med _spm.txt inneheld all info som trengs for eit enkelt spørsmål, og formatet av linjene er:
+Heiltal som representerer kva svaralternativ som er riktig;Spørsmål;Svaralternativ 1;Svaralternativ 2;Svaralternativ 3;Svaralternativ 4;
+Antalet svaralternativ kan vere mindre enn 4. På siste linja i _spm.txt filane står det berre "ferdig".
+
+Fila som slutter på _anim.txt er skrive slik at kvar linje enten representerer ein figur, eller eit skilje mellom ulike animasjonar. 
+om det kun står "test over" fortel det programmet at det ikkje er fleire figurar å lage for det spesifikke spørsmålet.Figurlinjene er på formen:
+figurfarge;figurtype;starttid (når figuren først vises);sluttid (når figuren slutter å vises);x-koordinat,y-koordinat,;størrelseparameter;
+men formatet av figurlinjene er forskjellig utifrå kva figurtype det er, t.d. har trekantar tre sett med koordinater og inga størrelseparameter. Det skyldast at AnimationWindow-funksjonane draw_circle,draw_triangle og draw_rectangle tar inn forskjellige argumenter.
+
+Filer som slutter med _res.txt eller _resultat.txt er filane der fasit og valde svaralternativ frå prøven ligg lagra etter ein gjennomkjøyring av gjer_prove. Desse filane er standard inputargument for Poeng sin konstruktør.

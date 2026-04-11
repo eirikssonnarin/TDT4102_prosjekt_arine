@@ -10,7 +10,7 @@ std_lib_facilities_dep = dependency('std_lib_facilities', fallback: ['std_lib_fa
 
 compiler_flags = ['-Wconversion', '-fdiagnostics-color=always', '-Werror=return-type', '-static']
 
-src = ['main.cpp', 'poengsystem.cpp', 'funksjonalitet/skuleprove.cpp', 'funksjonalitet/observasjons_test.cpp','ikkje_til_vurdering_kode/Stopwatch.cpp']
+src = ['main.cpp', 'funksjonalitet/poengsystem.cpp', 'funksjonalitet/skuleprove.cpp', 'funksjonalitet/observasjons_test.cpp','ikkje_til_vurdering_kode/Stopwatch.cpp']
 
 if host_machine.system() == 'windows'
   ld_flags = ['-static', '-lstdc++exp']
