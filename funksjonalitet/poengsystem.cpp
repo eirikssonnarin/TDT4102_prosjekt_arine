@@ -5,8 +5,6 @@ Poeng::Poeng(std::filesystem::path fasit_og_svar_fil):
 AnimationWindow{100,100,400,300," "},
 hent_resultat{fasit_og_svar_fil},
 poeng_sum{0},
-//suksess{50},
-//jukser{false},
 fasit_og_svar{hent_fasit_og_svar()},
 vis_poeng_res{poeng_sum_tekst()}
 {
@@ -18,7 +16,6 @@ vis_poeng_res{poeng_sum_tekst()}
 TDT4102::TextBox Poeng::poeng_sum_tekst() {
     std::string tekst = "Din poengsum er " + std::to_string(poeng_sum) + " av " + std::to_string(maks_poeng_sum);
     TDT4102::TextBox poeng_sum_tekstboks({0,0},400,300,tekst);
-    //TDT4102::TextBox suksess_poeng_tekst({50,110},200,100,"   ->   ");
     return poeng_sum_tekstboks;
 }
 
