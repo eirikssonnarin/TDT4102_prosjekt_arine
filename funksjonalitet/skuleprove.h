@@ -38,8 +38,8 @@ private:
     }
     
 public:
-    Skuleprove(std::filesystem::path spm_sti = "C:/GitHub/TDT4102_prosjekt_arine/info_filer/skuleprove_spm.txt"
-        , std::filesystem::path reg_sti = "C:/GitHub/TDT4102_prosjekt_arine/info_filer/skuleprove_resultat.txt");
+    Skuleprove(std::filesystem::path spm_sti = "info_filer/skuleprove_spm.txt"
+        , std::filesystem::path reg_sti = "info_filer/skuleprove_resultat.txt");
     void farg_kant_om_musepeker_paa(int i);
     std::array<TDT4102::Button,4> svaralt;
     TDT4102::Button lever_prove;

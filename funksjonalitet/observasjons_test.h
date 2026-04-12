@@ -58,9 +58,9 @@ private:
     }
     
 public:
-    Obs_test(std::filesystem::path spm_fil = "C:/GitHub/TDT4102_prosjekt_arine/info_filer/obs_test_spm.txt"
-    , std::filesystem::path animasjon_fil = "C:/GitHub/TDT4102_prosjekt_arine/info_filer/obs_test_anim.txt"
-    , std::filesystem::path resultat_fil = "C:/GitHub/TDT4102_prosjekt_arine/info_filer/obs_test_res.txt");
+    Obs_test(std::filesystem::path spm_fil = "info_filer/obs_test_spm.txt"
+    , std::filesystem::path animasjon_fil = "info_filer/obs_test_anim.txt"
+    , std::filesystem::path resultat_fil = "info_filer/obs_test_res.txt");
     
     virtual void koyr_test() override {
         if (sporsmal.at(0) != "ferdig") {
