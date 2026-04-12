@@ -13,6 +13,7 @@ vis_poeng_res{poeng_sum_tekst()}
     vis_poeng_res.setTextColor(farge.black);
 }
 
+//lagar tekstboks som seier poengsum
 TDT4102::TextBox Poeng::poeng_sum_tekst() {
     std::string tekst = "Din poengsum er " + std::to_string(poeng_sum) + " av " + std::to_string(maks_poeng_sum);
     TDT4102::TextBox poeng_sum_tekstboks({0,0},400,300,tekst);
@@ -23,6 +24,7 @@ TDT4102::TextBox Poeng::poeng_sum_tekst() {
     std::string res_linje;
     std::getline(hent_resultat,res_linje);
     std::array<std::string,2> res_arr;
+    //skiljer fasit og svar som to ulike element i ein array
     for (int i = 0; i< static_cast<int>(res_linje.size()); i++) {  
         if (res_linje.at(i) == ';') {
             res_arr.at(0) = res_linje.substr(0,i);

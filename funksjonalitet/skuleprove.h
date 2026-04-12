@@ -16,6 +16,7 @@ protected:
     std::vector<int> valde_svaralt; //registrerer kva svaralternativ brukaren vel undervegs i prøven
     std::array<std::string,5> sporsmal;
     void neste_side();
+    void lever();
 
 private:
     TDT4102::Point svaralt_pkt;
@@ -27,11 +28,9 @@ private:
     static constexpr int sep{100}; //separasjon mellom boksanes utgongspunkt i y-retning
     static constexpr int boks_breidde{500};
     static constexpr int boks_høgde{100};
-    //static constexpr int antal_sider{2};
     
     std::array<std::string,5> hent_neste_sporsmal();
     std::array<TDT4102::Button,4> lag_svaraltknappar();
-    void lever();
     void reg_vald_svaralt();
 
     virtual void hent_ny_test() {

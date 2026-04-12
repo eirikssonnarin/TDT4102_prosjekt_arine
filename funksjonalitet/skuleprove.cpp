@@ -68,6 +68,7 @@ std::array<std::string,5> Skuleprove::hent_neste_sporsmal() {
     return spm;
 }
 
+//sjølvforklarande, lagar knappar med viss avstand sep imellom. Svaralternativa ligg lagra i sporsmal-array
 std::array<TDT4102::Button,4> Skuleprove::lag_svaraltknappar() {
     svaralt_pkt.y += sep;
     TDT4102::Button svaralt1_boks{svaralt_pkt,boks_breidde,boks_høgde,sporsmal.at(1)};
@@ -87,6 +88,7 @@ void Skuleprove::farg_kant_om_musepeker_paa(int it) {
     int y_diff = mus_koord.y-(spm_pkt.y+(it+1)*sep);
     int markert = 0;
     bool inni_boks = ((x_diff >= 0) and (x_diff <= boks_breidde)) and ((y_diff >= 0) and (y_diff <= boks_høgde));
+    //sjekker om musepekeren er på ein boks, og farger i så fall kanten på boksen
     if  (inni_boks) {
         markert = it;
         svaralt.at(markert).setButtonColorBorder(farge.yellow_green);
@@ -114,7 +116,13 @@ void Skuleprove::neste_side() {
         svaralt.at(valde_svaralt.at(spm_nr)-1).setButtonColorHover(farge.white);
     }
     spm_nr += 1;
+    try {
     sporsmal = hent_neste_sporsmal();
+    } 
+    catch (std::out_of_range& exc) {
+    std::cout << ".txt-fila med spørjesmål har ein tom linje, eller mangler ein linje der det kun står ferdig for å fortelje programmet at testen er over. Avslutter prøven nå." << std::endl;
+    lever();
+    }
     if (sporsmal.at(0) == "ferdig") {
         //set opp siste sida
         bla_om.setVisible(false);
@@ -128,13 +136,13 @@ void Skuleprove::neste_side() {
         lever_prove.setButtonColor(farge.orange_red);
         lever_prove.setButtonColorHover(farge.light_yellow);
         lever_prove.setButtonColorActive(farge.sea_green);
-    }
+    }  
     else {
         valde_svaralt.push_back(0); //vald svaralternativ 0 tyder at bruker ikkje har vald eit alternativ.
         spm_boks.setText(sporsmal.at(0));
         for (int i = 0; i<4; i++) {
             svaralt.at(i).setLabel(sporsmal.at(i+1));
-            //gjer knappar der svaralternativet mangler "usynlege":
+            //gjer knappar "usynlege" der svaralternativet mangler:
             if (sporsmal.at(i+1) == "") {
                 svaralt.at(i).setVisible(false);
             }

@@ -49,6 +49,11 @@ private:
     while (figur != "test over") {
         anim_info_vector.push_back(figur);
         std::getline(anim_info,figur);
+        if (figur == "") { //i tilfelle det manglar "test over" linje, eller den er skrive feil. prøvde først å bruke ein try-catch blokk som catcha std::bad_alloc exception, men det funka dårleg så lar heller programmet køyre med denne løysinga, og så catcher eg neste exception.
+            std::cout << ".txt-fila med spørsmål mangler \"ferdig\"-linje eller .txt-fila med animasjon har for få \"test over\" linjer. Avslutter prøven nå." << std::endl;
+            lever();
+            break;
+        }
     }
     }
     
@@ -59,11 +64,12 @@ public:
     
     virtual void koyr_test() override {
         if (sporsmal.at(0) != "ferdig") {
+            //Teikner opp ein boks der figurane skal vere inni
             draw_line(anim_pkt,{anim_pkt.x+anim_størrelse,anim_pkt.y});
             draw_line({anim_pkt.x+anim_størrelse,anim_pkt.y},{anim_pkt.x+anim_størrelse,anim_pkt.y+anim_størrelse});
             draw_line({anim_pkt.x+anim_størrelse,anim_pkt.y+anim_størrelse},{anim_pkt.x,anim_pkt.y+anim_størrelse});
             draw_line({anim_pkt.x,anim_pkt.y+anim_størrelse},anim_pkt);
-
+            //teikner figurane
             for (int i = 0; i<static_cast<int>(anim_info_vector.size()); i++) {
                 figur_spesifik.resize(0);
                 tolk_figur_spesifik(i);

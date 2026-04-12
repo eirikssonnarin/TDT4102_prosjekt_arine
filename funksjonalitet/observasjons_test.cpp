@@ -71,8 +71,9 @@ void Obs_test::tolk_figur_spesifik(int fig_nr) {
         }   
         catch(std::out_of_range& exc) {
             std::cout << "Det er feil med definisjonen i .txt-fila av figur nr. " << fig_nr + 1 << " på dette spørjesmålet. Går vidare til neste spørjesmål." << std::endl;
-            valde_svaralt.push_back(0);
+            valde_svaralt.push_back(0); //for å unngå feilmelding
             neste_side();
+            valde_svaralt.pop_back(); //pga neste_side 
         }
     }
 }

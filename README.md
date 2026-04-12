@@ -1,12 +1,11 @@
-Dokumentasjon
-
+DOKUMENTASJON
 
 
 Om prosjektet:
 
-Prosjektet tek utgongspunkt i Blank Project prosjekttemplaten som er gitt i faget. 
 Prosjektet gir funksjonalitet for at brukar kan gjennomføre ein fleirvalsprøve i eit GUI-vindauge. Det er to typer testar; ved å køyre gjer_prove-templaten med Skuleprove-klassen som typename får brukaren ein "rein" spørsmål-og-svar type prøve, medan dersom ein køyrer templaten med Obs_test-klassen, (som arver frå Skuleprove,) som typename får ein ein prøve der spørsmålet er knyttet til ein visuell animasjon som visast i same vindauget.
 
+Prosjektet tek utgongspunkt i Blank Project prosjekttemplaten som er gitt i faget. Ressursar brukt for å gjennomføre prosjektet er forelesningar,øvingar og infobanken i faget, StackOverflow og liknande nettsider, samt tolking/lesing av AnimationWindow-kode. Det er ikkje brukt noko form for AI-verktøy.
 
 
 Programmets struktur:
@@ -30,4 +29,19 @@ om det kun står "test over" fortel det programmet at det ikkje er fleire figura
 figurfarge;figurtype;starttid (når figuren først vises);sluttid (når figuren slutter å vises);x-koordinat,y-koordinat,;størrelseparameter;
 men formatet av figurlinjene er forskjellig utifrå kva figurtype det er, t.d. har trekantar tre sett med koordinater og inga størrelseparameter. Det skyldast at AnimationWindow-funksjonane draw_circle,draw_triangle og draw_rectangle tar inn forskjellige argumenter.
 
-Filer som slutter med _res.txt eller _resultat.txt er filane der fasit og valde svaralternativ frå prøven ligg lagra etter ein gjennomkjøyring av gjer_prove. Desse filane er standard inputargument for Poeng sin konstruktør.
+Filer som slutter med _res.txt eller _resultat.txt er filane der fasit og valde svaralternativ frå prøven ligg lagra etter ein gjennomkjøyring av gjer_prove. Desse filane er standard inputargument for Poeng sin konstruktør. filane har berre ein linje, og er på formen fasit1fasit2fasit3;svar1svar2svar3, der fasitx er eit heiltal som representerer kva alternativ som er det riktige, og svarx er eit heiltal som representerer kva svaralternativ brukaren valde.
+
+Ein viktig funksjon i Skuleprove er neste_side(), som nytter seg av hent_neste_sporsmal() til å hente nytt spørsmål frå .txt-fil og endrer spørjesmål-tekstboks og svaralternativ-knapper, i tillegg til å tolke når proven er ferdig slik at bruker kan få levere.
+I Obs_test er det hent_ny_test() som les frå .txt-fil med figurar, medan Obs_test::tolk_figur_spesifik tolkar og teikner sjølve figurane. Her nytter me oss av Stopwatch-klassen.
+
+
+unntakshandtering:
+programmet har ein try-catch blokk i Obs_test::tolk_figur_spesifik() som fanger opp dersom figurane er konfigurert feil i obs_test_anim.txt fila, og ein try-catch blokk i Skuleprove::neste_side() som fanger opp dersom det mangler ein linje i aktuell _spm.txt-fil som fortel at proven er ferdig (eller dersom det lesast ein annan tom linje). Begge desse try-catch blokkane handterer ein std::out_of_of_range exception. For feilkonfigurert figur vil programmet handtere det ved å gå til neste spørjesmål med neste_side() funksjonen, medan for manglende "ferdig"-linje vil programmet handtere det ved å køyre lever() funksjonen, som avslutter prøven. Den siste av desse try-catch blokkene slår ikkje ut for Obs_test, pga programmet les linja for animasjonen før det slår ut, så eg implementerte ein if-setning i Obs_test::hent_ny_test som leverer prøven viss det hentast ein tom linje frå animasjons-.txt-fila. Den vil slå ut både om .txt-fila med spørsmål mangler "ferdig"-linje eller om .txt-fila med animasjon har for få "test over" linjer, relativt til antal spørjesmål.
+Svakheit med unntakshandteringa mi er at fasit og svar for spørjesmål som hoppas over framleis skrivast til resultat-fil, altså blir sluttpoengsummen litt feil mtp. at brukar eigentleg ikkje har svart på det gitte spørjesmålet.
+
+
+
+
+REFLEKSJONSNOTAT
+
+Eg startet prosjektet med å berre ville utforske funksjonaliteten i AnimationWindow litt, så når eg byrja å lage 
